@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANCE - Trench Resistance & Anomaly Cable Evaluator</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- ========================================== -->
+    <!-- PANEL LOGIN                                -->
+    <!-- ========================================== -->
+    <div id="loginPage" class="flex-grow flex items-center justify-center px-4 py-12 relative">
+        <!-- Dekorasi Latar Belakang -->
+        <div class="absolute w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-3xl -top-40 -left-40 pointer-events-none"></div>
+        <div class="absolute w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-3xl -bottom-40 -right-40 pointer-events-none"></div>
+
+        <div class="bg-slate-900/80 backdrop-blur-xl border border-slate-800 p-8 rounded-3xl w-full max-w-md shadow-2xl relative z-10">
+            <!-- Logo & Identitas Kampus -->
+            <div class="text-center mb-8">
+                <div class="flex justify-center items-center gap-3 mb-4">
+                    <!-- Logo ITERA (Representasi SVG) -->
+                    <div class="w-14 h-14 bg-gradient-to-br from-amber-400 via-amber-500 to-amber-650 rounded-2xl flex items-center justify-center shadow-lg shadow-amber-500/20">
+                        <svg class="w-10 h-10 text-slate-950" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 22h20L12 2zm0 4.8l6.4 12.8H5.6L12 6.8zm-1 5.2h2v4h-2v-4zm0-3h2v2h-2V9z"/>
+                        </svg>
+                    </div>
+                    <!-- Garis Batas -->
+                    <div class="h-10 w-px bg-slate-700"></div>
+                    <!-- Logo TRANCE -->
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg shadow-cyan-500/25">
+                        <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                </div>
+                <h1 class="text-2xl font-bold tracking-tight text-white">TRANCE Dashboard</h1>
+                <p class="text-sm text-slate-400 mt-1">Trench Resistance & Anomaly Cable Evaluator</p>
+                <div class="inline-block mt-2 bg-slate-800/60 border border-slate-700/50 text-xs px-2.5 py-1 rounded-full text-cyan-400 font-semibold uppercase tracking-wider">
+                    ELSINTA - Tugas Akhir
+                </div>
+            </div>
+
+            <!-- Formulir Login -->
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Username / NIP / NIM</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
+                            <i class="fa-regular fa-user"></i>
+                        </span>
+                        <input type="text" id="username" required 
+                            class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-10 pr-4 text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all text-sm" 
+                            placeholder="admin (atau ketik bebas)">
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kata Sandi</label>
+                        <a href="#" class="text-xs text-cyan-400 hover:underline">Lupa sandi?</a>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input type="password" id="password" required 
+                            class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-10 pr-4 text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all text-sm" 
+                            placeholder="••••••••">
+                    </div>
+                </div>
+
+                <div class="flex items-center">
+                    <input type="checkbox" id="remember" class="w-4 h-4 text-cyan-500 bg-slate-950 border-slate-800 rounded focus:ring-cyan-500/20 focus:ring-offset-slate-900 focus:ring-2">
+                    <label for="remember" class="ml-2 text-xs text-slate-400">Ingat sesi saya</label>
+                </div>
+
+                <!-- Notifikasi Kegagalan (Mockup) -->
+                <div id="loginFeedback" class="hidden bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs p-3 rounded-xl">
+                    Kombinasi pengguna dan kata sandi salah. Silakan coba lagi.
+                </div>
+
+                <button type="submit" 
+                    class="w-full py-3 px-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold rounded-xl shadow-lg shadow-cyan-500/20 transition duration-300 transform hover:-translate-y-0.5 active:translate-y-0 text-sm">
+                    Masuk ke Dashboard <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </form>
+
+            <div class="mt-6 pt-6 border-t border-slate-800 text-center">
+                <p class="text-xs text-slate-500">
+                    &copy; 2026 Teknik Elektro – ITERA.<br>Dokumentasi Capstone TA2526.01.099
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- DASHBOARD UTAMA (TERSEMBUNYI SAAT START)  -->
+    <!-- ========================================== -->
+    <div id="dashboardPage" class="hidden flex-grow flex flex-col">
+        <!-- Header Navigasi Atas -->
+        <header class="bg-slate-900 border-b border-slate-800 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
+            <div class="flex items-center gap-3">
+                <!-- Mini Logo -->
+                <div class="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg font-bold text-white tracking-wide">TRANCE SYSTEM</span>
+                        <span class="text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full font-mono flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-ping"></span> ONLINE
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400">ELSINTA - Institut Teknologi Sumatera</p>
+                </div>
+            </div>
+
+            <!-- Info Operator / Pengguna -->
+            <div class="flex items-center gap-4">
+                <div class="hidden md:block text-right">
+                    <p class="text-xs text-slate-400">Operator Aktif</p>
+                    <p class="text-sm font-semibold text-white" id="operatorName">N/A</p>
+                </div>
+                <button onclick="handleLogout()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl text-xs font-semibold transition border border-slate-700 flex items-center gap-2">
+                    <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                </button>
+            </div>
+        </header>
+
+        <!-- Layar Grid Konten -->
+        <main class="flex-grow p-6 space-y-6 max-w-7xl mx-auto w-full">
+            
+            <!-- Ringkasan Metrik KPI Utama -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- KPI 1: Status Sistem -->
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Status Kabel Utama</p>
+                        <h3 class="text-2xl font-bold text-emerald-400 mt-1">NORMAL</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Sistem Proteksi: Aktif (PUIL)</p>
+                    </div>
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-400">
+                        <i class="fa-solid fa-circle-check text-xl"></i>
+                    </div>
+                </div>
+
+                <!-- KPI 2: Resistansi Parit -->
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Resistansi Parit ($R$)</p>
+                        <h3 class="text-2xl font-bold text-cyan-400 mt-1" id="kpiResistance">12.45 $\Omega$</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Batas Aman: &lt; $50$ $\Omega$</p>
+                    </div>
+                    <div class="w-12 h-12 bg-cyan-500/10 rounded-xl flex items-center justify-center text-cyan-400">
+                        <i class="fa-solid fa-wave-square text-xl"></i>
+                    </div>
+                </div>
+
+                <!-- KPI 3: Jarak Anomali Terdeteksi (TDR) -->
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Anomali Terdekat</p>
+                        <h3 class="text-2xl font-bold text-amber-500 mt-1" id="kpiAnomaly">Tidak Ada</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Metode: TDR / ToF</p>
+                    </div>
+                    <div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-500">
+                        <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                    </div>
+                </div>
+
+                <!-- KPI 4: Data Telemetri Terkirim -->
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Paket IoT (MQTT)</p>
+                        <h3 class="text-2xl font-bold text-purple-400 mt-1" id="kpiPackets">1,204</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Protokol: ESP32 Client</p>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center text-purple-400">
+                        <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Konten Utama: Grafik + Panel Kontrol -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Grafik Analisis Sinyal Reflectometry TDR (2 Kolom) -->
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-3xl lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h4 class="text-md font-bold text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-chart-line text-cyan-400"></i> Analisis Sinyal Kabel TDR (Time Domain Reflectometry)
+                                </h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Pantulan pulsa tegangan untuk melacak titik anomali kabel</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="triggerTDRPulse('normal')" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 rounded-lg transition border border-slate-700">Simulasi Normal</button>
+                                <button onclick="triggerTDRPulse('anomaly')" class="px-2.5 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-[11px] text-rose-300 rounded-lg transition border border-rose-500/30">Simulasi Kerusakan</button>
+                            </div>
+                        </div>
+                        <div class="relative w-full h-[260px] bg-slate-950/80 rounded-2xl p-2 border border-slate-800">
+                            <canvas id="tdrChart"></canvas>
+                        </div>
+                    </div>
+                    <!-- Legend & Rumus Analitis -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/60 flex flex-wrap gap-4 items-center justify-between text-xs text-slate-400">
+                        <div>
+                            <span>Kecepatan Rambat Gelombang: $v \approx 1.5 \times 10^8 \text{ m/s}$</span>
+                        </div>
+                        <div>
+                            <span class="text-cyan-400 font-semibold">Rumus Jarak Lokasi Hubung Singkat: $d = \frac{v \times \Delta t}{2}$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kontrol Sinyal Generator & Trigger Sistem (1 Kolom) -->
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-md font-bold text-white mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-cyan-400"></i> Kontrol DDS Generator
+                        </h4>
+                        <p class="text-xs text-slate-400 mb-4">Direct Digital Synthesis generator pulsa untuk evaluasi TRANCE</p>
+
+                        <div class="space-y-4">
+                            <!-- Frekuensi Output -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400">Frekuensi Pulsa DDS</span>
+                                    <span class="text-cyan-400 font-mono" id="valFreq">50.00 kHz</span>
+                                </div>
+                                <input type="range" min="10" max="200" value="50" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400" id="slideFreq" oninput="updateDDSValues()">
+                            </div>
+
+                            <!-- Amplitudo Output -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400">Amplitudo Pulsa ($V_{pp}$)</span>
+                                    <span class="text-cyan-400 font-mono" id="valAmp">5.0 V</span>
+                                </div>
+                                <input type="range" min="1" max="15" value="5" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400" id="slideAmp" oninput="updateDDSValues()">
+                            </div>
+
+                            <!-- Lebar Pulsa -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400">Lebar Pulsa (Pulse Width)</span>
+                                    <span class="text-cyan-400 font-mono" id="valWidth">250 ns</span>
+                                </div>
+                                <input type="range" min="50" max="1000" step="50" value="250" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400" id="slideWidth" oninput="updateDDSValues()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Trigger Cepat -->
+                    <div class="space-y-2 mt-6">
+                        <button onclick="startEvaluation()" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold rounded-xl text-xs transition duration-200 shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play"></i> Mulai Evaluasi Otomatis (Scan)
+                        </button>
+                        <button onclick="resetSinyal()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl text-xs transition border border-slate-700 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rotate-left"></i> Kalibrasi Ulang Sensor ADC
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Bagian Bawah: Peta Lokasi Geografis + Telemetri Real-Time -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Pemetaan Lokasi Kabel bawah tanah (GIS) (2 Kolom) -->
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-3xl lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h4 class="text-md font-bold text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-map-location-dot text-cyan-400"></i> Visualisasi Geografis & Jalur Kabel (GIS)
+                                </h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Peta rute kabel bawah tanah, Gardu Induk & Lokasi Deteksi</p>
+                            </div>
+                            <span class="text-xs font-mono text-slate-500 bg-slate-950 px-2 py-1 rounded-lg border border-slate-850">
+                                Kampus ITERA, Lampung Selatan
+                            </span>
+                        </div>
+
+                        <!-- Mini Map Visualiser (Simulated dengan SVG interaktif) -->
+                        <div class="relative bg-slate-950 w-full h-[280px] rounded-2xl overflow-hidden border border-slate-800 flex items-center justify-center">
+                            <!-- SVG Grid & Jalan Map Mockup -->
+                            <svg class="absolute inset-0 w-full h-full opacity-35" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                                        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1e293b" stroke-width="0.7"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="100%" height="100%" fill="url(#grid)" />
+                            </svg>
+                            
+                            <!-- Jalan Raya & Struktur Kampus -->
+                            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 280">
+                                <!-- Jalan -->
+                                <path d="M 50 140 Q 300 20 550 140" fill="none" stroke="#334155" stroke-width="14" stroke-linecap="round" />
+                                <path d="M 50 140 Q 300 250 550 140" fill="none" stroke="#334155" stroke-width="14" stroke-linecap="round" />
+                                <line x1="300" y1="20" x2="300" y2="250" stroke="#334155" stroke-width="10" />
+
+                                <!-- Jalur Kabel Bawah Tanah (Kuning/Cyan) -->
+                                <path id="mapCablePath" d="M 80 140 Q 300 35 520 140" fill="none" stroke="#06b6d4" stroke-width="4" stroke-dasharray="6,6" class="animate-[dash_4s_linear_infinite]" />
+                                
+                                <!-- Simpul Gardu -->
+                                <circle cx="80" cy="140" r="10" fill="#1e1b4b" stroke="#6366f1" stroke-width="3" />
+                                <text x="70" y="165" fill="#a5b4fc" font-size="10" font-weight="bold">GI-01</text>
+                                
+                                <circle cx="520" cy="140" r="10" fill="#1e1b4b" stroke="#6366f1" stroke-width="3" />
+                                <text x="500" y="165" fill="#a5b4fc" font-size="10" font-weight="bold">GI-02 (Elektro)</text>
+
+                                <!-- Lokasi Sensor Evaluasi TRANCE -->
+                                <circle cx="300" cy="135" r="8" fill="#09333f" stroke="#06b6d4" stroke-width="2" />
+                                <text x="312" y="138" fill="#22d3ee" font-size="11" font-weight="bold">Node TRANCE (ESP32)</text>
+
+                                <!-- Penanda Kerusakan Terdeteksi (Disembunyikan secara default) -->
+                                <g id="mapDangerMarker" class="hidden">
+                                    <circle cx="210" cy="100" r="14" fill="#7f1d1d" class="animate-ping opacity-60" />
+                                    <path d="M 210 92 L 210 102 M 210 106 L 210 108" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" />
+                                    <circle cx="210" cy="100" r="6" fill="#f43f5e" />
+                                    <rect x="180" y="65" width="60" height="18" rx="4" fill="#0f172a" stroke="#f43f5e" stroke-width="1" />
+                                    <text x="185" y="78" fill="#f43f5e" font-size="9" font-weight="bold">ANOMALI 50m</text>
+                                </g>
+                            </svg>
+
+                            <!-- Mini Kontrol Peta -->
+                            <div class="absolute bottom-3 left-3 bg-slate-900/90 border border-slate-800 p-2.5 rounded-xl text-[10px] space-y-1 z-10">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-1 bg-cyan-400 block rounded"></span>
+                                    <span>Rute Kabel Bawah Tanah</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 bg-indigo-500 block rounded-full"></span>
+                                    <span>Gardu Induk Distribusi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Koordinat Lokasi GPS -->
+                    <div class="mt-4 flex flex-wrap gap-4 items-center justify-between text-xs text-slate-500">
+                        <span>Koordinat Alat: <strong class="text-slate-300">-5.35824, 105.31349</strong> (Jalan Terusan Ryacudu, Lampung)</span>
+                        <span class="text-[11px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Akurasi GPS: &plusmn; 2.4 meter</span>
+                    </div>
+                </div>
+
+                <!-- Logger Telemetri Real-time IoT ESP32 (1 Kolom) -->
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="text-md font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-cyan-400"></i> Log Telemetri IoT (MQTT)
+                            </h4>
+                            <span class="text-[10px] bg-cyan-500/10 text-cyan-400 px-2 py-0.5 rounded font-mono">1 Hz</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4">Pesan serial terkirim oleh ESP32 untuk pemantauan sistem secara real-time</p>
+                        
+                        <!-- Console Box -->
+                        <div class="bg-slate-950 border border-slate-850 rounded-xl p-3 h-[210px] font-mono text-[10px] text-emerald-400 overflow-y-auto space-y-1.5" id="logConsole">
+                            <div class="text-slate-500">[14:15:01] Membuka koneksi WiFi... Terhubung.</div>
+                            <div class="text-slate-500">[14:15:02] Mencari MQTT Broker... Berhasil terhubung.</div>
+                            <div>[14:15:03] MQTT Publish: {"id":"TRANCE-01","R_ohm":12.45,"temp":31.2}</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-slate-800/60 flex justify-between gap-2">
+                        <button onclick="clearConsoleLog()" class="flex-1 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl text-xs font-semibold transition border border-slate-700">
+                            Hapus Log
+                        </button>
+                        <button onclick="downloadCSVLog()" class="flex-1 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl text-xs font-semibold transition border border-slate-700 flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-download"></i> Ekspor CSV
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-900 border-t border-slate-800 px-6 py-4 text-center mt-12">
+            <p class="text-xs text-slate-500">
+                &copy; 2026 Program Studi Teknik Elektro, Institut Teknologi Sumatera (ITERA).
+                Seluruh hak cipta dilindungi undang-undang.
+            </p>
+        </footer>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- SCRIPT LOGIKA DASHBOARD (JAVASCRIPT)       -->
+    <!-- ========================================== -->
+    <script>
+        // Data Global & Sesi
+        let operatorUser = "";
+        let tdrChartInstance = null;
+        let packetCounter = 1204;
+        let baseResistance = 12.45;
+        let intervalConsole = null;
+
+        // Inisialisasi Chart.js saat sistem pertama kali dimuat
+        function initTDRChart() {
+            const ctx = document.getElementById('tdrChart').getContext('2d');
+            
+            // Data Default (Kabel Normal Tanpa Anomali)
+            const defaultX = Array.from({length: 100}, (_, i) => i * 2); // Jarak dalam meter
+            const defaultY = defaultX.map((x) => {
+                // Sinyal Masukan di meter 0
+                if (x === 0) return 4.0;
+                if (x === 2) return -3.5;
+                if (x === 4) return 1.5;
+                
+                // Pantulan Terminal Akhir Kabel di meter 150
+                if (x === 150) return 2.5;
+                if (x === 152) return -1.5;
+                
+                // Noise Normal Parit / Kabel
+                return (Math.sin(x/5) * 0.1) + (Math.random() * 0.05);
+            });
+
+            tdrChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: defaultX,
+                    datasets: [{
+                        label: 'Amplitudo Pantulan Pulsa (V)',
+                        data: defaultY,
+                        borderColor: '#06b6d4',
+                        borderWidth: 2,
+                        backgroundColor: 'rgba(6, 182, 212, 0.05)',
+                        fill: true,
+                        tension: 0.2,
+                        pointRadius: 0,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Estimasi Jarak Lokasi Kabel (meter)',
+                                color: '#94a3b8',
+                                font: { size: 10 }
+                            },
+                            grid: { color: '#1e293b' },
+                            ticks: { color: '#64748b', font: { size: 9 } }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Amplitudo Tegangan (V)',
+                                color: '#94a3b8',
+                                font: { size: 10 }
+                            },
+                            grid: { color: '#1e293b' },
+                            ticks: { color: '#64748b', font: { size: 9 } },
+                            min: -5,
+                            max: 5
+                        }
+                    }
+                }
+            });
+        }
+
+        // Penanganan Proses Login
+        function handleLogin(event) {
+            event.preventDefault();
+            const usernameInput = document.getElementById('username').value;
+            const passwordInput = document.getElementById('password').value;
+            
+            // Sangat fleksibel demi kemudahan demo / peninjauan Sublime
+            if (usernameInput.trim() !== "") {
+                operatorUser = usernameInput;
+                
+                // Transisi Tampilan Halaman
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('dashboardPage').classList.remove('hidden');
+                document.getElementById('operatorName').innerText = operatorUser;
+                
+                // Mulai Inisialisasi Grafik & Pemantau Real-Time
+                setTimeout(() => {
+                    initTDRChart();
+                    startConsoleSimulation();
+                }, 100);
+            } else {
+                document.getElementById('loginFeedback').classList.remove('hidden');
+            }
+        }
+
+        // Penanganan Keluar Sistem
+        function handleLogout() {
+            document.getElementById('dashboardPage').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('username').value = "";
+            document.getElementById('password').value = "";
+            document.getElementById('loginFeedback').classList.add('hidden');
+            
+            // Hentikan simulasi
+            if (intervalConsole) {
+                clearInterval(intervalConsole);
+            }
+        }
+
+        // Simulasi Menjalankan Pulsa TDR Baru
+        function triggerTDRPulse(type) {
+            if (!tdrChartInstance) return;
+
+            const updatedX = Array.from({length: 100}, (_, i) => i * 2);
+            let updatedY = [];
+
+            if (type === 'normal') {
+                // Sinyal Kabel Normal
+                updatedY = updatedX.map((x) => {
+                    if (x === 0) return 4.0;
+                    if (x === 2) return -3.5;
+                    if (x === 4) return 1.5;
+                    if (x === 150) return 2.5;
+                    if (x === 152) return -1.5;
+                    return (Math.sin(x/5) * 0.1) + (Math.random() * 0.05);
+                });
+                
+                document.getElementById('kpiAnomaly').innerText = "Tidak Ada";
+                document.getElementById('kpiAnomaly').className = "text-2xl font-bold text-emerald-400 mt-1";
+                document.getElementById('mapDangerMarker').classList.add('hidden');
+                addLogConsole("INFO", "Proses TDR Scan selesai. Tidak ditemukan titik hubung singkat / anomali.");
+            } else if (type === 'anomaly') {
+                // Sinyal Kabel Rusak / Hubung Singkat di meter 50 (Tahanan Isolasi Turun)
+                updatedY = updatedX.map((x) => {
+                    if (x === 0) return 4.0;
+                    if (x === 2) return -3.5;
+                    if (x === 4) return 1.5;
+                    
+                    // Titik Kerusakan / Hambatan Rendah (Fase berbalik negatif)
+                    if (x === 50) return -3.8; 
+                    if (x === 52) return 2.0;
+                    
+                    // Sisa Sinyal yang lolos mengecil ke ujung kabel
+                    if (x === 150) return 0.6;
+                    if (x === 152) return -0.3;
+                    
+                    return (Math.sin(x/5) * 0.12) + (Math.random() * 0.05);
+                });
+
+                document.getElementById('kpiAnomaly').innerText = "50 Meter";
+                document.getElementById('kpiAnomaly').className = "text-2xl font-bold text-rose-500 mt-1";
+                document.getElementById('mapDangerMarker').classList.remove('hidden');
+                addLogConsole("WARN", "ANOMALI TERDETEKSI! Pantulan negatif besar terdeteksi pada jarak d = ~50m.");
+            }
+
+            tdrChartInstance.data.datasets[0].data = updatedY;
+            tdrChartInstance.update();
+        }
+
+        // Memperbarui Nilai DDS di UI
+        function updateDDSValues() {
+            const freqVal = document.getElementById('slideFreq').value;
+            const ampVal = document.getElementById('slideAmp').value;
+            const widthVal = document.getElementById('slideWidth').value;
+
+            document.getElementById('valFreq').innerText = parseFloat(freqVal).toFixed(2) + " kHz";
+            document.getElementById('valAmp').innerText = parseFloat(ampVal).toFixed(1) + " V";
+            document.getElementById('valWidth').innerText = widthVal + " ns";
+        }
+
+        // Fungsi Simulasi Evaluasi Otomatis (Scan Berulang)
+        function startEvaluation() {
+            addLogConsole("INFO", "Memulai proses pemindaian parit otomatis...");
+            let counter = 0;
+            const statusIndicator = document.getElementById('kpiResistance');
+
+            const scanInterval = setInterval(() => {
+                counter++;
+                const simulatedRes = (baseResistance + (Math.random() * 0.6 - 0.3)).toFixed(2);
+                statusIndicator.innerText = simulatedRes + " \u03A9";
+                
+                addLogConsole("DATA", `Mengevaluasi resistansi parit: ${simulatedRes} \u03A9. Kelembaban normal.`);
+                
+                if (counter >= 4) {
+                    clearInterval(scanInterval);
+                    // Acak untuk memicu peringatan anomali kadang-kadang
+                    if (Math.random() > 0.5) {
+                        triggerTDRPulse('anomaly');
+                    } else {
+                        triggerTDRPulse('normal');
+                    }
+                }
+            }, 1000);
+        }
+
+        // Kalibrasi Sensor ADC
+        function resetSinyal() {
+            addLogConsole("INFO", "Mengirim sinyal kalibrasi ke ESP32 ADC...");
+            setTimeout(() => {
+                baseResistance = 12.00 + (Math.random() * 1.5);
+                document.getElementById('kpiResistance').innerText = baseResistance.toFixed(2) + " \u03A9";
+                addLogConsole("SUCCESS", "Kalibrasi sensor TRANCE berhasil. Deviasi sensor telah disesuaikan.");
+            }, 1500);
+        }
+
+        // Simulasi Log Aliran Telemetri IoT ESP32 (MQTT)
+        function startConsoleSimulation() {
+            const logConsole = document.getElementById('logConsole');
+            
+            intervalConsole = setInterval(() => {
+                packetCounter++;
+                document.getElementById('kpiPackets').innerText = packetCounter.toLocaleString();
+
+                const now = new Date();
+                const timeStr = now.toTimeString().split(' ')[0];
+                const resValue = (baseResistance + (Math.random() * 0.4 - 0.2)).toFixed(2);
+                const tempValue = (30.0 + (Math.random() * 2.0)).toFixed(1);
+                
+                const logType = Math.random() > 0.85 ? "WARN" : "DATA";
+                
+                if (logType === "WARN") {
+                    const currentMoisture = Math.floor(Math.random() * 20) + 70; // Kelembaban tinggi
+                    addLogConsole("WARN", `Kelembaban parit terdeteksi tinggi: ${currentMoisture}%. Risiko anomali meningkat.`);
+                } else {
+                    addLogConsole("DATA", `MQTT Publish: {"id":"TRANCE-01","R_ohm":${resValue},"temp_c":${tempValue}}`);
+                }
+            }, 3000);
+        }
+
+        // Fungsi Memasukkan Teks ke Konsol Log UI
+        function addLogConsole(type, message) {
+            const logConsole = document.getElementById('logConsole');
+            const now = new Date();
+            const timeStr = now.toTimeString().split(' ')[0];
+            
+            let colorClass = "text-emerald-400";
+            if (type === "WARN") colorClass = "text-amber-400 font-semibold";
+            if (type === "INFO") colorClass = "text-cyan-400";
+            if (type === "SUCCESS") colorClass = "text-teal-400 font-bold";
+
+            const logElement = document.createElement('div');
+            logElement.className = colorClass;
+            logElement.innerHTML = `<span class="text-slate-500">[${timeStr}]</span> [${type}] ${message}`;
+            
+            logConsole.appendChild(logElement);
+            logConsole.scrollTop = logConsole.scrollHeight;
+        }
+
+        // Hapus Seluruh Riwayat Konsol Log
+        function clearConsoleLog() {
+            const logConsole = document.getElementById('logConsole');
+            logConsole.innerHTML = '<div class="text-slate-500">// Konsol log berhasil dibersihkan oleh operator.</div>';
+        }
+
+        // Ekspor Data Log Simulasi ke CSV
+        function downloadCSVLog() {
+            addLogConsole("INFO", "Mengekspor log telemetri TRANCE ke format CSV...");
+            
+            const csvRows = [
+                ["Timestamp", "Node_ID", "Trench_Resistance_Ohm", "Temperature_C", "Status"],
+                [`${new Date().toISOString()}`, "TRANCE-01", "12.45", "31.2", "NORMAL"],
+                [`${new Date().toISOString()}`, "TRANCE-01", "12.48", "31.4", "NORMAL"],
+                [`${new Date().toISOString()}`, "TRANCE-01", "12.50", "31.0", "NORMAL"]
+            ];
+
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvRows.forEach(row => {
+                csvContent += row.join(",") + "\n";
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `TRANCE_Telemetry_Log_${Date.now()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
