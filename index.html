@@ -30,6 +30,18 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #475569;
         }
+        /* Glowing neon effect classes */
+        .neon-glow-cyan {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+        .neon-glow-rose {
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.5);
+            animation: pulse-border 1.5s infinite alternate;
+        }
+        @keyframes pulse-border {
+            0% { border-color: rgba(244, 63, 94, 0.4); }
+            100% { border-color: rgba(244, 63, 94, 1); }
+        }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
@@ -46,8 +58,8 @@
             <!-- Logo & Identitas Kampus -->
             <div class="text-center mb-8">
                 <div class="flex justify-center items-center gap-3 mb-4">
-                    <!-- Logo ITERA (Representasi SVG) -->
-                    <div class="w-14 h-14 bg-gradient-to-br from-amber-400 via-amber-500 to-amber-650 rounded-2xl flex items-center justify-center shadow-lg shadow-amber-500/20">
+                    <!-- Logo ITERA -->
+                    <div class="w-14 h-14 bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 rounded-2xl flex items-center justify-center shadow-lg shadow-amber-500/20">
                         <svg class="w-10 h-10 text-slate-950" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M12 2L2 22h20L12 2zm0 4.8l6.4 12.8H5.6L12 6.8zm-1 5.2h2v4h-2v-4zm0-3h2v2h-2V9z"/>
                         </svg>
@@ -78,7 +90,7 @@
                         </span>
                         <input type="text" id="username" required 
                             class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-10 pr-4 text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all text-sm" 
-                            placeholder="admin (atau ketik bebas)">
+                            placeholder="Operator TRANCE (ketik bebas)">
                     </div>
                 </div>
                 <div>
@@ -163,38 +175,38 @@
             <!-- Ringkasan Metrik KPI Utama -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <!-- KPI 1: Status Sistem -->
-                <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between">
+                <div id="kpiStatusCard" class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between transition-all duration-300">
                     <div>
                         <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Status Kabel Utama</p>
-                        <h3 class="text-2xl font-bold text-emerald-400 mt-1">NORMAL</h3>
-                        <p class="text-[11px] text-slate-500 mt-1">Sistem Proteksi: Aktif (PUIL)</p>
+                        <h3 class="text-2xl font-bold text-emerald-400 mt-1 animate-pulse" id="kpiStatus">NORMAL</h3>
+                        <p class="text-[11px] text-slate-500 mt-1" id="kpiStatusDesc">Sistem Proteksi: Aktif (PUIL)</p>
                     </div>
-                    <div class="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-400">
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-400" id="kpiStatusIcon">
                         <i class="fa-solid fa-circle-check text-xl"></i>
                     </div>
                 </div>
 
                 <!-- KPI 2: Resistansi Parit -->
-                <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between">
+                <div id="kpiResistanceCard" class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between transition-all duration-300">
                     <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Resistansi Parit ($R$)</p>
-                        <h3 class="text-2xl font-bold text-cyan-400 mt-1" id="kpiResistance">12.45 $\Omega$</h3>
-                        <p class="text-[11px] text-slate-500 mt-1">Batas Aman: &lt; $50$ $\Omega$</p>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Resistansi Parit (R)</p>
+                        <h3 class="text-2xl font-bold text-cyan-400 mt-1" id="kpiResistance">12.45 &Omega;</h3>
+                        <p class="text-[11px] text-slate-500 mt-1" id="kpiResistanceLimit">Batas Aman: &lt; 50 &Omega;</p>
                     </div>
-                    <div class="w-12 h-12 bg-cyan-500/10 rounded-xl flex items-center justify-center text-cyan-400">
+                    <div class="w-12 h-12 bg-cyan-500/10 rounded-xl flex items-center justify-center text-cyan-400" id="kpiResistanceIcon">
                         <i class="fa-solid fa-wave-square text-xl"></i>
                     </div>
                 </div>
 
                 <!-- KPI 3: Jarak Anomali Terdeteksi (TDR) -->
-                <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between">
+                <div id="kpiAnomalyCard" class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between transition-all duration-300">
                     <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Anomali Terdekat</p>
-                        <h3 class="text-2xl font-bold text-amber-500 mt-1" id="kpiAnomaly">Tidak Ada</h3>
-                        <p class="text-[11px] text-slate-500 mt-1">Metode: TDR / ToF</p>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Anomali Terdeteksi</p>
+                        <h3 class="text-2xl font-bold text-emerald-400 mt-1" id="kpiAnomaly">Tidak Ada</h3>
+                        <p class="text-[11px] text-slate-500 mt-1" id="kpiAnomalyMethod">Metode: TDR / ToF</p>
                     </div>
-                    <div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-500">
-                        <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-400" id="kpiAnomalyIcon">
+                        <i class="fa-solid fa-circle-notch text-xl"></i>
                     </div>
                 </div>
 
@@ -211,7 +223,100 @@
                 </div>
             </div>
 
-            <!-- Grid Konten Utama: Grafik + Panel Kontrol -->
+            <!-- Interaktif TDR Kalkulator & Rumus -->
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="flex flex-col lg:flex-row gap-6 justify-between items-start lg:items-center">
+                    <div>
+                        <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-cyan-400"></i> Simulator Parameter & Perhitungan Formula TDR
+                        </h4>
+                        <p class="text-xs text-slate-400 mt-1">
+                            Sesuaikan slider parameter di bawah, atau <strong>klik rute kabel pada peta GIS</strong> untuk mengubah kalkulasi jarak kerusakan (d) secara otomatis.
+                        </p>
+                    </div>
+                    <!-- Formula Utama CSS Render -->
+                    <div class="bg-slate-950 px-4 py-3 rounded-2xl border border-slate-850 flex items-center gap-3">
+                        <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Formula Utama:</span>
+                        <div class="text-cyan-400 font-mono font-bold text-sm md:text-base flex items-center gap-1.5">
+                            <span>d = </span>
+                            <span class="inline-flex flex-col items-center justify-center text-center leading-none text-xs md:text-sm">
+                                <span class="border-b border-cyan-400 pb-1">v &times; &Delta;t</span>
+                                <span class="pt-0.5">2</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pembagian Kontrol Matematika -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6 pt-6 border-t border-slate-800/85">
+                    <!-- Slider 1: Kecepatan Rambat (v) -->
+                    <div class="bg-slate-950/50 p-4 rounded-xl border border-slate-850">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-semibold text-slate-400">Kecepatan Rambat (v)</span>
+                            <span class="text-xs font-mono text-cyan-400 font-bold" id="lblSpeed">1.50 &times; 10<sup>8</sup> m/s</span>
+                        </div>
+                        <input type="range" id="paramV" min="1.0" max="2.0" step="0.05" value="1.50" 
+                               class="w-full h-1.5 bg-slate-850 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                               oninput="calculateTDR()">
+                        <div class="flex justify-between text-[10px] text-slate-500 mt-2">
+                            <span>1.0 &times; 10<sup>8</sup> (Kabel coaxial)</span>
+                            <span>2.0 &times; 10<sup>8</sup> (Medium Bebas)</span>
+                        </div>
+                    </div>
+
+                    <!-- Slider 2: Selisih Waktu Pantulan (delta t) -->
+                    <div class="bg-slate-950/50 p-4 rounded-xl border border-slate-850">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-semibold text-slate-400">Waktu Tempuh Pantulan (&Delta;t)</span>
+                            <span class="text-xs font-mono text-cyan-400 font-bold" id="lblDt">2.00 &mu;s</span>
+                        </div>
+                        <input type="range" id="paramDt" min="0.0" max="4.0" step="0.05" value="2.00" 
+                               class="w-full h-1.5 bg-slate-850 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                               oninput="calculateTDR()">
+                        <div class="flex justify-between text-[10px] text-slate-500 mt-2">
+                            <span>0.0 &mu;s (Titik Gardu GI-01)</span>
+                            <span>4.0 &mu;s (Hingga GI-02)</span>
+                        </div>
+                    </div>
+
+                    <!-- Pilihan Tipe Anomali -->
+                    <div class="bg-slate-950/50 p-4 rounded-xl border border-slate-850 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-400 block mb-2">Karakteristik Gelombang Anomali</span>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button id="btnShortCircuit" onclick="setAnomalyType('short')" class="py-1.5 px-2 bg-rose-500/20 border border-rose-500/40 text-rose-300 font-semibold rounded-lg text-xs transition">
+                                    <i class="fa-solid fa-circle-down mr-1"></i> Hubung Singkat
+                                </button>
+                                <button id="btnOpenCircuit" onclick="setAnomalyType('open')" class="py-1.5 px-2 bg-slate-800 border border-slate-700 text-slate-400 rounded-lg text-xs transition">
+                                    <i class="fa-solid fa-circle-up mr-1"></i> Sirkuit Terbuka
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output Perhitungan Live Math Form -->
+                <div class="bg-slate-950 p-4 rounded-2xl border border-slate-850 mt-5 flex flex-col md:flex-row justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-cyan-500/10 rounded-lg flex items-center justify-center text-cyan-400">
+                            <i class="fa-solid fa-equals"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Hasil Perhitungan Lapangan (Real-Time)</p>
+                            <div class="text-xs md:text-sm font-mono text-slate-200 mt-1 flex flex-wrap items-center gap-1" id="lblEquationLive">
+                                <!-- Dinamis dirender oleh JS menggunakan struktur HTML -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-right mt-3 md:mt-0">
+                        <span class="text-xs text-slate-400">Lokasi Kerusakan Terkalkulasi:</span>
+                        <h2 class="text-2xl font-black text-cyan-400 tracking-tight font-mono" id="lblFinalDistance">150.00 meter</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Konten Utama: Grafik + Panel Kontrol / Simulator Tanah -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
                 <!-- Grafik Analisis Sinyal Reflectometry TDR (2 Kolom) -->
@@ -220,13 +325,14 @@
                         <div class="flex items-center justify-between mb-4">
                             <div>
                                 <h4 class="text-md font-bold text-white flex items-center gap-2">
-                                    <i class="fa-solid fa-chart-line text-cyan-400"></i> Analisis Sinyal Kabel TDR (Time Domain Reflectometry)
+                                    <i class="fa-solid fa-chart-line text-cyan-400"></i> Analisis Sinyal TDR Real-Time
                                 </h4>
-                                <p class="text-xs text-slate-400 mt-0.5">Pantulan pulsa tegangan untuk melacak titik anomali kabel</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Gelombang pantulan pulsa tegangan sesuai kondisi kelistrikan isolasi kabel</p>
                             </div>
-                            <div class="flex gap-2">
-                                <button onclick="triggerTDRPulse('normal')" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 rounded-lg transition border border-slate-700">Simulasi Normal</button>
-                                <button onclick="triggerTDRPulse('anomaly')" class="px-2.5 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-[11px] text-rose-300 rounded-lg transition border border-rose-500/30">Simulasi Kerusakan</button>
+                            <div class="flex gap-1.5">
+                                <span class="px-2 py-1 bg-slate-950 border border-slate-850 rounded text-[10px] text-slate-400 font-mono">
+                                    Sumbu-X: Jarak Kabel (d)
+                                </span>
                             </div>
                         </div>
                         <div class="relative w-full h-[260px] bg-slate-950/80 rounded-2xl p-2 border border-slate-800">
@@ -236,58 +342,71 @@
                     <!-- Legend & Rumus Analitis -->
                     <div class="mt-4 pt-4 border-t border-slate-800/60 flex flex-wrap gap-4 items-center justify-between text-xs text-slate-400">
                         <div>
-                            <span>Kecepatan Rambat Gelombang: $v \approx 1.5 \times 10^8 \text{ m/s}$</span>
+                            <span>Kecepatan Gelombang: v &approx; <span id="valVText" class="text-slate-300 font-mono">1.50</span> &times; 10<sup>8</sup> m/s</span>
                         </div>
                         <div>
-                            <span class="text-cyan-400 font-semibold">Rumus Jarak Lokasi Hubung Singkat: $d = \frac{v \times \Delta t}{2}$</span>
+                            <span class="text-cyan-400 font-semibold" id="pulseWidthIndicator">Lebar Pulsa DDS: 250 ns</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Kontrol Sinyal Generator & Trigger Sistem (1 Kolom) -->
-                <div class="bg-slate-900 border border-slate-800 p-5 rounded-3xl flex flex-col justify-between">
+                <!-- Simulator Lingkungan Tanah & DDS (1 Kolom) -->
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-3xl flex flex-col justify-between space-y-6">
+                    <!-- Simulator Lingkungan Tanah Baru -->
                     <div>
-                        <h4 class="text-md font-bold text-white mb-1 flex items-center gap-2">
-                            <i class="fa-solid fa-sliders text-cyan-400"></i> Kontrol DDS Generator
+                        <h4 class="text-sm font-bold text-white mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-mountain text-amber-500"></i> Simulator Lingkungan Parit Kabel
                         </h4>
-                        <p class="text-xs text-slate-400 mb-4">Direct Digital Synthesis generator pulsa untuk evaluasi TRANCE</p>
+                        <p class="text-xs text-slate-400 mb-3">Kondisi kelembaban & kontaminasi mempengaruhi resistansi parit (R)</p>
+                        
+                        <div class="grid grid-cols-2 gap-2" id="soilSelectorContainer">
+                            <button onclick="setSoilCondition('dry')" id="btnSoilDry" class="py-2 px-1.5 bg-slate-800 border border-slate-700 text-slate-300 rounded-xl text-xs font-semibold hover:bg-slate-700 transition">
+                                <i class="fa-solid fa-sun text-amber-400 mr-1"></i> Kering
+                            </button>
+                            <button onclick="setSoilCondition('normal')" id="btnSoilNormal" class="py-2 px-1.5 bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 rounded-xl text-xs font-semibold transition">
+                                <i class="fa-solid fa-cloud-sun text-cyan-400 mr-1"></i> Normal/Lembab
+                            </button>
+                            <button onclick="setSoilCondition('wet')" id="btnSoilWet" class="py-2 px-1.5 bg-slate-800 border border-slate-700 text-slate-300 rounded-xl text-xs font-semibold hover:bg-slate-700 transition">
+                                <i class="fa-solid fa-droplet text-blue-400 mr-1"></i> Basah/Banjir
+                            </button>
+                            <button onclick="setSoilCondition('acid')" id="btnSoilAcid" class="py-2 px-1.5 bg-slate-800 border border-slate-700 text-slate-300 rounded-xl text-xs font-semibold hover:bg-slate-700 transition">
+                                <i class="fa-solid fa-skull-crossbones text-rose-400 mr-1"></i> Korosif/Asam
+                            </button>
+                        </div>
+                    </div>
 
-                        <div class="space-y-4">
-                            <!-- Frekuensi Output -->
-                            <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="text-slate-400">Frekuensi Pulsa DDS</span>
-                                    <span class="text-cyan-400 font-mono" id="valFreq">50.00 kHz</span>
-                                </div>
-                                <input type="range" min="10" max="200" value="50" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400" id="slideFreq" oninput="updateDDSValues()">
-                            </div>
-
+                    <!-- Slider Tambahan DDS -->
+                    <div class="border-t border-slate-800 pt-4">
+                        <h4 class="text-xs font-bold text-white mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-sliders text-cyan-400"></i> Fine-Tuning DDS Pulse
+                        </h4>
+                        <div class="space-y-3">
                             <!-- Amplitudo Output -->
                             <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="text-slate-400">Amplitudo Pulsa ($V_{pp}$)</span>
+                                <div class="flex justify-between text-[11px] mb-1">
+                                    <span class="text-slate-400">Amplitudo (V<sub>pp</sub>)</span>
                                     <span class="text-cyan-400 font-mono" id="valAmp">5.0 V</span>
                                 </div>
-                                <input type="range" min="1" max="15" value="5" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400" id="slideAmp" oninput="updateDDSValues()">
+                                <input type="range" min="1" max="15" value="5" class="w-full h-1 bg-slate-850 rounded-lg appearance-none cursor-pointer accent-cyan-400" id="slideAmp" oninput="updateDDSValues()">
                             </div>
 
                             <!-- Lebar Pulsa -->
                             <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="text-slate-400">Lebar Pulsa (Pulse Width)</span>
+                                <div class="flex justify-between text-[11px] mb-1">
+                                    <span class="text-slate-400">Pulse Width</span>
                                     <span class="text-cyan-400 font-mono" id="valWidth">250 ns</span>
                                 </div>
-                                <input type="range" min="50" max="1000" step="50" value="250" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400" id="slideWidth" oninput="updateDDSValues()">
+                                <input type="range" min="50" max="1000" step="50" value="250" class="w-full h-1 bg-slate-850 rounded-lg appearance-none cursor-pointer accent-cyan-400" id="slideWidth" oninput="updateDDSValues()">
                             </div>
                         </div>
                     </div>
 
                     <!-- Tombol Trigger Cepat -->
-                    <div class="space-y-2 mt-6">
+                    <div class="space-y-2 pt-2">
                         <button onclick="startEvaluation()" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold rounded-xl text-xs transition duration-200 shadow-md flex items-center justify-center gap-2">
                             <i class="fa-solid fa-play"></i> Mulai Evaluasi Otomatis (Scan)
                         </button>
-                        <button onclick="resetSinyal()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl text-xs transition border border-slate-700 flex items-center justify-center gap-2">
+                        <button onclick="resetSinyal()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl text-xs transition border border-slate-700 flex items-center justify-center gap-2">
                             <i class="fa-solid fa-rotate-left"></i> Kalibrasi Ulang Sensor ADC
                         </button>
                     </div>
@@ -302,9 +421,9 @@
                         <div class="flex items-center justify-between mb-4">
                             <div>
                                 <h4 class="text-md font-bold text-white flex items-center gap-2">
-                                    <i class="fa-solid fa-map-location-dot text-cyan-400"></i> Visualisasi Geografis & Jalur Kabel (GIS)
+                                    <i class="fa-solid fa-map-location-dot text-cyan-400"></i> Visualisasi Jalur Kabel GIS Aktif (Klik Jalur untuk Memilih Titik)
                                 </h4>
-                                <p class="text-xs text-slate-400 mt-0.5">Peta rute kabel bawah tanah, Gardu Induk & Lokasi Deteksi</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Klik di area jalur biru untuk menyetel anomali secara instan!</p>
                             </div>
                             <span class="text-xs font-mono text-slate-500 bg-slate-950 px-2 py-1 rounded-lg border border-slate-850">
                                 Kampus ITERA, Lampung Selatan
@@ -324,53 +443,64 @@
                             </svg>
                             
                             <!-- Jalan Raya & Struktur Kampus -->
-                            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 280">
+                            <svg id="svgGISMap" class="absolute inset-0 w-full h-full cursor-crosshair" viewBox="0 0 600 280" onclick="handleMapClick(event)">
                                 <!-- Jalan -->
-                                <path d="M 50 140 Q 300 20 550 140" fill="none" stroke="#334155" stroke-width="14" stroke-linecap="round" />
-                                <path d="M 50 140 Q 300 250 550 140" fill="none" stroke="#334155" stroke-width="14" stroke-linecap="round" />
-                                <line x1="300" y1="20" x2="300" y2="250" stroke="#334155" stroke-width="10" />
+                                <path d="M 50 140 Q 300 20 550 140" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round" />
+                                <path d="M 50 140 Q 300 250 550 140" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round" />
+                                <line x1="300" y1="20" x2="300" y2="250" stroke="#1e293b" stroke-width="10" />
 
-                                <!-- Jalur Kabel Bawah Tanah (Kuning/Cyan) -->
+                                <!-- Jalur Kabel Bawah Tanah Lebar (Untuk Mempermudah Klik) -->
+                                <path d="M 80 140 Q 300 35 520 140" fill="none" stroke="transparent" stroke-width="24" stroke-linecap="round" />
+
+                                <!-- Jalur Kabel Bawah Tanah Visual Utama -->
                                 <path id="mapCablePath" d="M 80 140 Q 300 35 520 140" fill="none" stroke="#06b6d4" stroke-width="4" stroke-dasharray="6,6" class="animate-[dash_4s_linear_infinite]" />
                                 
-                                <!-- Simpul Gardu -->
+                                <!-- Simpul Gardu GI-01 -->
                                 <circle cx="80" cy="140" r="10" fill="#1e1b4b" stroke="#6366f1" stroke-width="3" />
-                                <text x="70" y="165" fill="#a5b4fc" font-size="10" font-weight="bold">GI-01</text>
+                                <text x="65" y="165" fill="#a5b4fc" font-size="10" font-weight="bold">GI-01 (0m)</text>
                                 
+                                <!-- Simpul Gardu GI-02 -->
                                 <circle cx="520" cy="140" r="10" fill="#1e1b4b" stroke="#6366f1" stroke-width="3" />
-                                <text x="500" y="165" fill="#a5b4fc" font-size="10" font-weight="bold">GI-02 (Elektro)</text>
+                                <text x="475" y="165" fill="#a5b4fc" font-size="10" font-weight="bold">GI-02 (300m)</text>
 
                                 <!-- Lokasi Sensor Evaluasi TRANCE -->
                                 <circle cx="300" cy="135" r="8" fill="#09333f" stroke="#06b6d4" stroke-width="2" />
                                 <text x="312" y="138" fill="#22d3ee" font-size="11" font-weight="bold">Node TRANCE (ESP32)</text>
 
-                                <!-- Penanda Kerusakan Terdeteksi (Disembunyikan secara default) -->
-                                <g id="mapDangerMarker" class="hidden">
-                                    <circle cx="210" cy="100" r="14" fill="#7f1d1d" class="animate-ping opacity-60" />
-                                    <path d="M 210 92 L 210 102 M 210 106 L 210 108" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" />
-                                    <circle cx="210" cy="100" r="6" fill="#f43f5e" />
-                                    <rect x="180" y="65" width="60" height="18" rx="4" fill="#0f172a" stroke="#f43f5e" stroke-width="1" />
-                                    <text x="185" y="78" fill="#f43f5e" font-size="9" font-weight="bold">ANOMALI 50m</text>
+                                <!-- Pulsa Sinyal Listrik Berjalan (Glow Dot) -->
+                                <circle id="glowingPulseDot" cx="80" cy="140" r="6" fill="#22d3ee" class="hidden shadow-lg" />
+
+                                <!-- Penanda Kerusakan Terdeteksi Dinamis -->
+                                <g id="mapDangerMarker">
+                                    <circle id="markerRipple" cx="210" cy="100" r="14" fill="#7f1d1d" class="animate-ping opacity-60" />
+                                    <path id="markerIndicator" d="M 210 92 L 210 102 M 210 106 L 210 108" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" />
+                                    <circle id="markerCenter" cx="210" cy="100" r="6" fill="#f43f5e" />
+                                    
+                                    <!-- Label Terapung Jarak -->
+                                    <g id="markerLabelGroup">
+                                        <rect id="labelBg" x="170" y="55" width="80" height="22" rx="6" fill="#0f172a" stroke="#f43f5e" stroke-width="1.5" />
+                                        <text id="labelText" x="175" y="70" fill="#f43f5e" font-size="10" font-weight="extrabold">ANOMALI: 150m</text>
+                                    </g>
                                 </g>
                             </svg>
 
                             <!-- Mini Kontrol Peta -->
                             <div class="absolute bottom-3 left-3 bg-slate-900/90 border border-slate-800 p-2.5 rounded-xl text-[10px] space-y-1 z-10">
                                 <div class="flex items-center gap-2">
-                                    <span class="w-3 h-1 bg-cyan-400 block rounded"></span>
-                                    <span>Rute Kabel Bawah Tanah</span>
+                                    <span class="w-3 h-1 bg-cyan-400 block rounded animate-pulse"></span>
+                                    <span>Jalur Kabel Bawah Tanah (300 m)</span>
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <span class="w-3 h-3 bg-indigo-500 block rounded-full"></span>
-                                    <span>Gardu Induk Distribusi</span>
+                                    <span class="w-3 h-3 bg-rose-500 block rounded-full animate-ping"></span>
+                                    <span>Titik Lokasi Kerusakan</span>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <!-- Koordinat Lokasi GPS -->
                     <div class="mt-4 flex flex-wrap gap-4 items-center justify-between text-xs text-slate-500">
-                        <span>Koordinat Alat: <strong class="text-slate-300">-5.35824, 105.31349</strong> (Jalan Terusan Ryacudu, Lampung)</span>
-                        <span class="text-[11px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Akurasi GPS: &plusmn; 2.4 meter</span>
+                        <span>Koordinat Node: <strong class="text-slate-300">-5.35824, 105.31349</strong> (Ryacudu, Lampung)</span>
+                        <span class="text-[11px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Panduan: Klik peta untuk simulasi cepat</span>
                     </div>
                 </div>
 
@@ -387,9 +517,9 @@
                         
                         <!-- Console Box -->
                         <div class="bg-slate-950 border border-slate-850 rounded-xl p-3 h-[210px] font-mono text-[10px] text-emerald-400 overflow-y-auto space-y-1.5" id="logConsole">
-                            <div class="text-slate-500">[14:15:01] Membuka koneksi WiFi... Terhubung.</div>
-                            <div class="text-slate-500">[14:15:02] Mencari MQTT Broker... Berhasil terhubung.</div>
-                            <div>[14:15:03] MQTT Publish: {"id":"TRANCE-01","R_ohm":12.45,"temp":31.2}</div>
+                            <div class="text-slate-500">[21:41:01] Membuka koneksi WiFi... Terhubung.</div>
+                            <div class="text-slate-500">[21:41:02] Mencari MQTT Broker... Berhasil terhubung.</div>
+                            <div>[21:41:03] MQTT Publish: {"id":"TRANCE-01","R_ohm":12.45,"temp":31.2}</div>
                         </div>
                     </div>
 
@@ -426,39 +556,30 @@
         let packetCounter = 1204;
         let baseResistance = 12.45;
         let intervalConsole = null;
+        let anomalyType = 'short'; // Default 'short' (negatif) atau 'open' (positif)
+        let currentCalculatedDistance = 150.00;
+        let audioCtx = null; // Untuk efek alarm instrumen
 
         // Inisialisasi Chart.js saat sistem pertama kali dimuat
         function initTDRChart() {
             const ctx = document.getElementById('tdrChart').getContext('2d');
             
-            // Data Default (Kabel Normal Tanpa Anomali)
-            const defaultX = Array.from({length: 100}, (_, i) => i * 2); // Jarak dalam meter
-            const defaultY = defaultX.map((x) => {
-                // Sinyal Masukan di meter 0
-                if (x === 0) return 4.0;
-                if (x === 2) return -3.5;
-                if (x === 4) return 1.5;
-                
-                // Pantulan Terminal Akhir Kabel di meter 150
-                if (x === 150) return 2.5;
-                if (x === 152) return -1.5;
-                
-                // Noise Normal Parit / Kabel
-                return (Math.sin(x/5) * 0.1) + (Math.random() * 0.05);
-            });
+            // X-Axis mewakili jarak dalam meter (0 sampai 300 meter)
+            const chartLabels = Array.from({length: 151}, (_, i) => i * 2); 
+            const initialY = chartLabels.map((x) => getWaveAmplitude(x, 150, 'short'));
 
             tdrChartInstance = new Chart(ctx, {
                 type: 'line',
                 data: {
-                    labels: defaultX,
+                    labels: chartLabels,
                     datasets: [{
                         label: 'Amplitudo Pantulan Pulsa (V)',
-                        data: defaultY,
+                        data: initialY,
                         borderColor: '#06b6d4',
                         borderWidth: 2,
                         backgroundColor: 'rgba(6, 182, 212, 0.05)',
                         fill: true,
-                        tension: 0.2,
+                        tension: 0.15,
                         pointRadius: 0,
                     }]
                 },
@@ -466,15 +587,13 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: {
-                            display: false
-                        }
+                        legend: { display: false }
                     },
                     scales: {
                         x: {
                             title: {
                                 display: true,
-                                text: 'Estimasi Jarak Lokasi Kabel (meter)',
+                                text: 'Estimasi Jarak Lokasi Kabel d (meter)',
                                 color: '#94a3b8',
                                 font: { size: 10 }
                             },
@@ -496,6 +615,300 @@
                     }
                 }
             });
+            
+            updateMapMarker(150.00);
+        }
+
+        // Generator Amplitudo Gelombang TDR berdasarkan Posisi Anomali
+        function getWaveAmplitude(x, anomalyX, type) {
+            // Sinyal Masukan di meter 0
+            if (x === 0) return 4.0;
+            if (x === 2) return -3.5;
+            if (x === 4) return 1.5;
+            
+            // Deteksi Anomali
+            if (x === Math.round(anomalyX / 2) * 2) {
+                return type === 'short' ? -3.8 : 3.8; 
+            }
+            if (x === Math.round(anomalyX / 2) * 2 + 2) {
+                return type === 'short' ? 2.0 : -2.0;
+            }
+
+            // Ujung Kabel Terminal GI-02 (300m)
+            if (x === 300) return 1.5;
+            if (x === 298) return -1.0;
+            
+            // Noise lantai dasar parit
+            return (Math.sin(x/4) * 0.1) + (Math.random() * 0.04);
+        }
+
+        // Fungsi Kalkulasi Matematika d = (v * dt) / 2
+        function calculateTDR() {
+            const vFactor = parseFloat(document.getElementById('paramV').value); // dalam 10^8 m/s
+            const dtVal = parseFloat(document.getElementById('paramDt').value); // dalam mikrodetik (µs)
+
+            const vReal = vFactor * 100000000; // ubah ke m/s
+            const dtReal = dtVal * 0.000001;   // ubah ke sekon
+
+            // Rumus d = (v * dt) / 2
+            const distance = (vReal * dtReal) / 2;
+            currentCalculatedDistance = distance;
+
+            // Update Label & UI menggunakan element HTML murni berkecepatan tinggi
+            document.getElementById('lblSpeed').innerHTML = `${vFactor.toFixed(2)} &times; 10<sup>8</sup> m/s`;
+            document.getElementById('lblDt').innerHTML = `${dtVal.toFixed(2)} &mu;s`;
+            document.getElementById('valVText').innerHTML = `${vFactor.toFixed(2)}`;
+            document.getElementById('lblFinalDistance').innerHTML = `${distance.toFixed(2)} meter`;
+
+            // Update Formula Pembagi Pecahan CSS dinamis (Terpajang Instan, Tanpa Lag)
+            document.getElementById('lblEquationLive').innerHTML = `
+                <span>d = </span>
+                <span class="inline-flex flex-col items-center justify-center text-center leading-none px-2">
+                    <span class="border-b border-slate-700 pb-1">${vFactor.toFixed(2)} &times; 10<sup>8</sup> m/s &times; ${dtVal.toFixed(2)} &times; 10<sup>-6</sup> s</span>
+                    <span class="pt-1">2</span>
+                </span>
+                <span> = ${distance.toFixed(2)} meter</span>
+            `;
+
+            // Update Gelombang Grafis
+            if (tdrChartInstance) {
+                const chartLabels = Array.from({length: 151}, (_, i) => i * 2);
+                const updatedY = chartLabels.map((x) => getWaveAmplitude(x, distance, anomalyType));
+                tdrChartInstance.data.datasets[0].data = updatedY;
+                tdrChartInstance.update('none'); 
+            }
+
+            // Update Posisi Peta GIS
+            updateMapMarker(distance);
+
+            // Update Info KPI Atas & Alarm Visual
+            const kpiStatus = document.getElementById('kpiStatus');
+            const kpiStatusCard = document.getElementById('kpiStatusCard');
+            const kpiStatusIcon = document.getElementById('kpiStatusIcon');
+            const kpiAnomaly = document.getElementById('kpiAnomaly');
+            const kpiAnomalyCard = document.getElementById('kpiAnomalyCard');
+            const kpiAnomalyIcon = document.getElementById('kpiAnomalyIcon');
+            const kpiAnomalyMethod = document.getElementById('kpiAnomalyMethod');
+
+            if (distance > 0 && distance < 300) {
+                kpiStatus.innerText = "ANOMALI";
+                kpiStatus.className = "text-2xl font-bold text-rose-500 mt-1";
+                kpiStatusCard.className = "bg-rose-950/20 border border-rose-500/40 p-5 rounded-2xl flex items-center justify-between transition-all duration-300 neon-glow-rose";
+                kpiStatusIcon.className = "w-12 h-12 bg-rose-500/20 rounded-xl flex items-center justify-center text-rose-400 animate-pulse";
+                kpiStatusIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-xl"></i>`;
+
+                kpiAnomaly.innerHTML = `${distance.toFixed(1)} m`;
+                kpiAnomalyCard.className = "bg-rose-950/20 border border-rose-500/40 p-5 rounded-2xl flex items-center justify-between transition-all duration-300";
+                kpiAnomalyIcon.className = "w-12 h-12 bg-rose-500/20 rounded-xl flex items-center justify-center text-rose-400";
+                kpiAnomalyIcon.innerHTML = `<i class="fa-solid fa-bell text-xl"></i>`;
+                kpiAnomalyMethod.innerText = `Kabel: ${anomalyType === 'short' ? 'Short Circuit' : 'Open Circuit'}`;
+                
+                triggerAlarmBeep(880, 0.1); // Bip frekuensi tinggi saat anomali
+            } else {
+                kpiStatus.innerText = "NORMAL";
+                kpiStatus.className = "text-2xl font-bold text-emerald-400 mt-1";
+                kpiStatusCard.className = "bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between transition-all duration-300";
+                kpiStatusIcon.className = "w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-400";
+                kpiStatusIcon.innerHTML = `<i class="fa-solid fa-circle-check text-xl"></i>`;
+
+                kpiAnomaly.innerHTML = "Tidak Ada";
+                kpiAnomalyCard.className = "bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between transition-all duration-300";
+                kpiAnomalyIcon.className = "w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-400";
+                kpiAnomalyIcon.innerHTML = `<i class="fa-solid fa-circle-notch text-xl"></i>`;
+                kpiAnomalyMethod.innerText = "Metode: TDR / ToF";
+            }
+        }
+
+        // Fitur Pembuat Efek Suara Instrumen / Alarm
+        function triggerAlarmBeep(freq, duration) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.04, audioCtx.currentTime); // Volume rendah agar nyaman
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                // Browser memblokir audio sebelum interaksi pengguna
+            }
+        }
+
+        // Interpolasi Geometris untuk Klik pada Peta GIS (Menentukan Jarak Berdasarkan Klik)
+        function handleMapClick(event) {
+            const svg = document.getElementById('svgGISMap');
+            const rect = svg.getBoundingClientRect();
+            
+            // Dapatkan koordinat klik relatif terhadap viewBox SVG (600 x 280)
+            const clickX = ((event.clientX - rect.left) / rect.width) * 600;
+            
+            // Jarak kabel 0m di X=80, dan 300m di X=520
+            const startX = 80;
+            const endX = 520;
+            
+            if (clickX >= startX && clickX <= endX) {
+                // Konversi koordinat X langsung ke Jarak Kabel (0-300 meter)
+                const distanceRatio = (clickX - startX) / (endX - startX);
+                const targetDistance = distanceRatio * 300;
+
+                // Hitung balik nilai delta t yang dibutuhkan: dt = (2 * d) / v
+                const vFactor = parseFloat(document.getElementById('paramV').value); // dalam 10^8 m/s
+                const vReal = vFactor * 100000000;
+                const calculatedDt = ((2 * targetDistance) / vReal) * 1000000; // ke mikrodetik (µs)
+
+                // Update Slider
+                document.getElementById('paramDt').value = calculatedDt.toFixed(2);
+                
+                addLogConsole("INFO", `Peta diklik pada koordinat X: ${clickX.toFixed(0)}. Mengkalibrasi parameter ke jarak ${targetDistance.toFixed(0)}m.`);
+                calculateTDR();
+                animatePulsePath(targetDistance);
+            }
+        }
+
+        // Animasi Perambatan Pulsa Listrik Nyata di sepanjang Jalur Kabel Peta
+        function animatePulsePath(targetDistance) {
+            const dot = document.getElementById('glowingPulseDot');
+            dot.classList.remove('hidden');
+
+            let currentT = 0;
+            const maxT = targetDistance / 300; // Batas akhir perambatan sesuai anomali
+            const steps = 30;
+            const intervalTime = 20; // total 600ms perjalanan
+
+            const p0_x = 80, p0_y = 140;
+            const p1_x = 300, p1_y = 35;
+            const p2_x = 520, p2_y = 140;
+
+            const pulseInterval = setInterval(() => {
+                currentT += maxT / steps;
+                if (currentT >= maxT) {
+                    currentT = maxT;
+                    clearInterval(pulseInterval);
+                    setTimeout(() => dot.classList.add('hidden'), 200); // Sembunyikan setelah sampai
+                }
+
+                const mt = 1 - currentT;
+                const x = (mt * mt * p0_x) + (2 * mt * currentT * p1_x) + (currentT * currentT * p2_x);
+                const y = (mt * mt * p0_y) + (2 * mt * currentT * p1_y) + (currentT * currentT * p2_y);
+
+                dot.setAttribute('cx', x);
+                dot.setAttribute('cy', y);
+                triggerAlarmBeep(600 + (currentT * 200), 0.02); // Suara radar memindai
+            }, intervalTime);
+        }
+
+        // Menyetel Kondisi Tanah Parit (Simulator Hambatan Parit Baru)
+        function setSoilCondition(condition) {
+            const btnDry = document.getElementById('btnSoilDry');
+            const btnNormal = document.getElementById('btnSoilNormal');
+            const btnWet = document.getElementById('btnSoilWet');
+            const btnAcid = document.getElementById('btnSoilAcid');
+
+            // Reset Styles
+            const btns = [btnDry, btnNormal, btnWet, btnAcid];
+            btns.forEach(b => {
+                b.className = "py-2 px-1.5 bg-slate-800 border border-slate-700 text-slate-300 rounded-xl text-xs font-semibold hover:bg-slate-700 transition";
+            });
+
+            const kpiRes = document.getElementById('kpiResistance');
+            const kpiResCard = document.getElementById('kpiResistanceCard');
+            const kpiResLimit = document.getElementById('kpiResistanceLimit');
+
+            if (condition === 'dry') {
+                btnDry.className = "py-2 px-1.5 bg-amber-500/20 border border-amber-500/40 text-amber-300 rounded-xl text-xs font-semibold transition";
+                baseResistance = 120.45;
+                kpiRes.innerHTML = `${baseResistance.toFixed(2)} &Omega;`;
+                kpiResCard.className = "bg-slate-900 border border-amber-500/40 p-5 rounded-2xl flex items-center justify-between transition-all duration-300";
+                kpiResLimit.innerHTML = `<span class="text-amber-400 font-semibold">Tinggi (PUIL Overlimit)</span>`;
+                addLogConsole("WARN", "Hambatan tanah kering ekstrem terdeteksi. Hambatan parit R melewati batas optimal.");
+            } else if (condition === 'normal') {
+                btnNormal.className = "py-2 px-1.5 bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 rounded-xl text-xs font-semibold transition";
+                baseResistance = 12.45;
+                kpiRes.innerHTML = `${baseResistance.toFixed(2)} &Omega;`;
+                kpiResCard.className = "bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between transition-all duration-300";
+                kpiResLimit.innerText = "Batas Aman: < 50 \u03A9";
+                addLogConsole("INFO", "Hambatan tanah kembali ke kondisi lembab optimal (Normal).");
+            } else if (condition === 'wet') {
+                btnWet.className = "py-2 px-1.5 bg-blue-500/20 border border-blue-500/40 text-blue-300 rounded-xl text-xs font-semibold transition";
+                baseResistance = 1.85;
+                kpiRes.innerHTML = `${baseResistance.toFixed(2)} &Omega;`;
+                kpiResCard.className = "bg-slate-900 border border-blue-500/40 p-5 rounded-2xl flex items-center justify-between transition-all duration-300";
+                kpiResLimit.innerHTML = `<span class="text-blue-400 font-semibold">Sangat Rendah (Banjir)</span>`;
+                addLogConsole("WARN", "Deteksi air/banjir di dalam parit! Risiko degradasi isolasi kabel XLPE meningkat.");
+            } else if (condition === 'acid') {
+                btnAcid.className = "py-2 px-1.5 bg-rose-500/20 border border-rose-500/40 text-rose-300 rounded-xl text-xs font-semibold transition";
+                baseResistance = 0.32;
+                kpiRes.innerHTML = `${baseResistance.toFixed(2)} &Omega;`;
+                kpiResCard.className = "bg-slate-900 border border-rose-500/40 p-5 rounded-2xl flex items-center justify-between transition-all duration-300";
+                kpiResLimit.innerHTML = `<span class="text-rose-400 font-semibold">Bahaya Korosi Kimia</span>`;
+                addLogConsole("WARN", "CRITICAL: Lingkungan asam korosif pekat terdeteksi pada parit!");
+            }
+        }
+
+        // Mengganti Tipe Hambatan Anomali (Short Circuit / Open Circuit)
+        function setAnomalyType(type) {
+            anomalyType = type;
+            const btnShort = document.getElementById('btnShortCircuit');
+            const btnOpen = document.getElementById('btnOpenCircuit');
+
+            if (type === 'short') {
+                btnShort.className = "py-1.5 px-2 bg-rose-500/20 border border-rose-500/40 text-rose-300 font-semibold rounded-lg text-xs transition";
+                btnOpen.className = "py-1.5 px-2 bg-slate-800 border border-slate-700 text-slate-400 rounded-lg text-xs transition";
+                addLogConsole("INFO", "Tipe analisis diubah ke: Hubung Singkat (Pembalikan Fasa Sinyal Negatif).");
+            } else {
+                btnOpen.className = "py-1.5 px-2 bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-semibold rounded-lg text-xs transition";
+                btnShort.className = "py-1.5 px-2 bg-slate-800 border border-slate-700 text-slate-400 rounded-lg text-xs transition";
+                addLogConsole("INFO", "Tipe analisis diubah ke: Sirkuit Terbuka / Putus Kabel (Pantulan Fasa Positif).");
+            }
+
+            calculateTDR();
+        }
+
+        // Interpolasi Jalur Kurva Quadratic Bezier Peta GIS
+        function updateMapMarker(distance) {
+            let t = distance / 300;
+            if (t < 0) t = 0;
+            if (t > 1) t = 1;
+
+            const p0_x = 80, p0_y = 140;
+            const p1_x = 300, p1_y = 35;
+            const p2_x = 520, p2_y = 140;
+
+            const mt = 1 - t;
+            // Hitung Koordinat (X, Y)
+            const targetX = (mt * mt * p0_x) + (2 * mt * t * p1_x) + (t * t * p2_x);
+            const targetY = (mt * mt * p0_y) + (2 * mt * t * p1_y) + (t * t * p2_y);
+
+            // Update Atribut SVG Elements
+            document.getElementById('markerRipple').setAttribute('cx', targetX);
+            document.getElementById('markerRipple').setAttribute('cy', targetY);
+
+            document.getElementById('markerCenter').setAttribute('cx', targetX);
+            document.getElementById('markerCenter').setAttribute('cy', targetY);
+
+            // Update Garis Penunjuk Kerusakan
+            document.getElementById('markerIndicator').setAttribute('d', `M ${targetX} ${targetY - 8} L ${targetX} ${targetY + 2}`);
+
+            // Update Label Box Terapung
+            const labelX = targetX - 40; 
+            const labelY = targetY - 35;
+
+            document.getElementById('labelBg').setAttribute('x', labelX);
+            document.getElementById('labelBg').setAttribute('y', labelY);
+            
+            const txt = document.getElementById('labelText');
+            txt.setAttribute('x', labelX + 6);
+            txt.setAttribute('y', labelY + 14);
+            txt.textContent = `JARAK: ${distance.toFixed(0)}m`;
         }
 
         // Penanganan Proses Login
@@ -504,20 +917,18 @@
             const usernameInput = document.getElementById('username').value;
             const passwordInput = document.getElementById('password').value;
             
-            // Sangat fleksibel demi kemudahan demo / peninjauan Sublime
             if (usernameInput.trim() !== "") {
                 operatorUser = usernameInput;
                 
-                // Transisi Tampilan Halaman
                 document.getElementById('loginPage').classList.add('hidden');
                 document.getElementById('dashboardPage').classList.remove('hidden');
                 document.getElementById('operatorName').innerText = operatorUser;
                 
-                // Mulai Inisialisasi Grafik & Pemantau Real-Time
                 setTimeout(() => {
                     initTDRChart();
+                    calculateTDR();
                     startConsoleSimulation();
-                }, 100);
+                }, 150);
             } else {
                 document.getElementById('loginFeedback').classList.remove('hidden');
             }
@@ -531,112 +942,59 @@
             document.getElementById('password').value = "";
             document.getElementById('loginFeedback').classList.add('hidden');
             
-            // Hentikan simulasi
             if (intervalConsole) {
                 clearInterval(intervalConsole);
             }
         }
 
-        // Simulasi Menjalankan Pulsa TDR Baru
-        function triggerTDRPulse(type) {
-            if (!tdrChartInstance) return;
-
-            const updatedX = Array.from({length: 100}, (_, i) => i * 2);
-            let updatedY = [];
-
-            if (type === 'normal') {
-                // Sinyal Kabel Normal
-                updatedY = updatedX.map((x) => {
-                    if (x === 0) return 4.0;
-                    if (x === 2) return -3.5;
-                    if (x === 4) return 1.5;
-                    if (x === 150) return 2.5;
-                    if (x === 152) return -1.5;
-                    return (Math.sin(x/5) * 0.1) + (Math.random() * 0.05);
-                });
-                
-                document.getElementById('kpiAnomaly').innerText = "Tidak Ada";
-                document.getElementById('kpiAnomaly').className = "text-2xl font-bold text-emerald-400 mt-1";
-                document.getElementById('mapDangerMarker').classList.add('hidden');
-                addLogConsole("INFO", "Proses TDR Scan selesai. Tidak ditemukan titik hubung singkat / anomali.");
-            } else if (type === 'anomaly') {
-                // Sinyal Kabel Rusak / Hubung Singkat di meter 50 (Tahanan Isolasi Turun)
-                updatedY = updatedX.map((x) => {
-                    if (x === 0) return 4.0;
-                    if (x === 2) return -3.5;
-                    if (x === 4) return 1.5;
-                    
-                    // Titik Kerusakan / Hambatan Rendah (Fase berbalik negatif)
-                    if (x === 50) return -3.8; 
-                    if (x === 52) return 2.0;
-                    
-                    // Sisa Sinyal yang lolos mengecil ke ujung kabel
-                    if (x === 150) return 0.6;
-                    if (x === 152) return -0.3;
-                    
-                    return (Math.sin(x/5) * 0.12) + (Math.random() * 0.05);
-                });
-
-                document.getElementById('kpiAnomaly').innerText = "50 Meter";
-                document.getElementById('kpiAnomaly').className = "text-2xl font-bold text-rose-500 mt-1";
-                document.getElementById('mapDangerMarker').classList.remove('hidden');
-                addLogConsole("WARN", "ANOMALI TERDETEKSI! Pantulan negatif besar terdeteksi pada jarak d = ~50m.");
-            }
-
-            tdrChartInstance.data.datasets[0].data = updatedY;
-            tdrChartInstance.update();
-        }
-
         // Memperbarui Nilai DDS di UI
         function updateDDSValues() {
-            const freqVal = document.getElementById('slideFreq').value;
             const ampVal = document.getElementById('slideAmp').value;
             const widthVal = document.getElementById('slideWidth').value;
 
-            document.getElementById('valFreq').innerText = parseFloat(freqVal).toFixed(2) + " kHz";
             document.getElementById('valAmp').innerText = parseFloat(ampVal).toFixed(1) + " V";
             document.getElementById('valWidth').innerText = widthVal + " ns";
+            document.getElementById('pulseWidthIndicator').innerText = `Lebar Pulsa DDS: ${widthVal} ns`;
         }
 
-        // Fungsi Simulasi Evaluasi Otomatis (Scan Berulang)
+        // Fungsi Pemindaian Radar Otomatis dengan Animasi Aliran Pulsa
         function startEvaluation() {
-            addLogConsole("INFO", "Memulai proses pemindaian parit otomatis...");
+            addLogConsole("INFO", "Memulai pemindaian otomatis rute kabel GI-01 ke GI-02...");
             let counter = 0;
-            const statusIndicator = document.getElementById('kpiResistance');
-
-            const scanInterval = setInterval(() => {
+            const progressInterval = setInterval(() => {
                 counter++;
-                const simulatedRes = (baseResistance + (Math.random() * 0.6 - 0.3)).toFixed(2);
-                statusIndicator.innerText = simulatedRes + " \u03A9";
+                const randomDistance = Math.floor(Math.random() * 260) + 20; // 20m - 280m
                 
-                addLogConsole("DATA", `Mengevaluasi resistansi parit: ${simulatedRes} \u03A9. Kelembaban normal.`);
+                // Konversi jarak acak ke waktu delta t
+                const vFactor = parseFloat(document.getElementById('paramV').value);
+                const vReal = vFactor * 100000000;
+                const targetDt = ((2 * randomDistance) / vReal) * 1000000;
+
+                document.getElementById('paramDt').value = targetDt.toFixed(2);
+                calculateTDR();
+                animatePulsePath(randomDistance);
                 
-                if (counter >= 4) {
-                    clearInterval(scanInterval);
-                    // Acak untuk memicu peringatan anomali kadang-kadang
-                    if (Math.random() > 0.5) {
-                        triggerTDRPulse('anomaly');
-                    } else {
-                        triggerTDRPulse('normal');
-                    }
+                if (counter >= 3) {
+                    clearInterval(progressInterval);
+                    setTimeout(() => {
+                        addLogConsole("SUCCESS", "Pemindaian parit otomatis selesai. Koordinat diperbarui.");
+                    }, 600);
                 }
             }, 1000);
         }
 
         // Kalibrasi Sensor ADC
         function resetSinyal() {
-            addLogConsole("INFO", "Mengirim sinyal kalibrasi ke ESP32 ADC...");
+            addLogConsole("INFO", "Menyelaraskan kalibrasi offset sensor ADC...");
             setTimeout(() => {
                 baseResistance = 12.00 + (Math.random() * 1.5);
-                document.getElementById('kpiResistance').innerText = baseResistance.toFixed(2) + " \u03A9";
-                addLogConsole("SUCCESS", "Kalibrasi sensor TRANCE berhasil. Deviasi sensor telah disesuaikan.");
-            }, 1500);
+                document.getElementById('kpiResistance').innerHTML = `${baseResistance.toFixed(2)} &Omega;`;
+                addLogConsole("SUCCESS", "Kalibrasi kompensasi suhu kabel selesai.");
+            }, 1200);
         }
 
         // Simulasi Log Aliran Telemetri IoT ESP32 (MQTT)
         function startConsoleSimulation() {
-            const logConsole = document.getElementById('logConsole');
-            
             intervalConsole = setInterval(() => {
                 packetCounter++;
                 document.getElementById('kpiPackets').innerText = packetCounter.toLocaleString();
@@ -649,10 +1007,10 @@
                 const logType = Math.random() > 0.85 ? "WARN" : "DATA";
                 
                 if (logType === "WARN") {
-                    const currentMoisture = Math.floor(Math.random() * 20) + 70; // Kelembaban tinggi
-                    addLogConsole("WARN", `Kelembaban parit terdeteksi tinggi: ${currentMoisture}%. Risiko anomali meningkat.`);
+                    const currentMoisture = Math.floor(Math.random() * 20) + 70; 
+                    addLogConsole("WARN", `Sensor Node: Kelembaban kritis terdeteksi: ${currentMoisture}%`);
                 } else {
-                    addLogConsole("DATA", `MQTT Publish: {"id":"TRANCE-01","R_ohm":${resValue},"temp_c":${tempValue}}`);
+                    addLogConsole("DATA", `MQTT Publish: {"id":"TRANCE-01","R_ohm":${resValue},"temp_c":${tempValue},"dist_m":${currentCalculatedDistance.toFixed(1)}}`);
                 }
             }, 3000);
         }
@@ -687,10 +1045,10 @@
             addLogConsole("INFO", "Mengekspor log telemetri TRANCE ke format CSV...");
             
             const csvRows = [
-                ["Timestamp", "Node_ID", "Trench_Resistance_Ohm", "Temperature_C", "Status"],
-                [`${new Date().toISOString()}`, "TRANCE-01", "12.45", "31.2", "NORMAL"],
-                [`${new Date().toISOString()}`, "TRANCE-01", "12.48", "31.4", "NORMAL"],
-                [`${new Date().toISOString()}`, "TRANCE-01", "12.50", "31.0", "NORMAL"]
+                ["Timestamp", "Node_ID", "Trench_Resistance_Ohm", "Temperature_C", "Status", "Distance_M"],
+                [`${new Date().toISOString()}`, "TRANCE-01", "12.45", "31.2", "NORMAL", "150.0"],
+                [`${new Date().toISOString()}`, "TRANCE-01", "12.48", "31.4", "NORMAL", "150.0"],
+                [`${new Date().toISOString()}`, "TRANCE-01", "12.50", "31.0", "NORMAL", "150.0"]
             ];
 
             let csvContent = "data:text/csv;charset=utf-8,";
